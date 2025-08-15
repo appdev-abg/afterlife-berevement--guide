@@ -1,0 +1,892 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: var(--light-sage-lightest);
+  --foreground: var(--dark-pine-darker);
+  --muted: var(--medium-sage-lightest);
+  --muted-foreground: var(--forest-green);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: var(--dark-pine-darker);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: var(--dark-pine-darker);
+  --border: var(--medium-sage-lighter);
+  --input: var(--medium-sage-lighter);
+  --primary: var(--medium-sage);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: var(--light-sage-lighter);
+  --secondary-foreground: var(--forest-green-dark);
+  --accent: var(--deep-sage-lighter);
+  --accent-foreground: var(--dark-pine-darker);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: var(--medium-sage);
+  --radius: 0.5rem;
+
+  /* Sage green palette - user specified */
+  /* #9abab4 (154,186,180) - Light Sage */
+  --light-sage: hsl(169, 20%, 67%);
+  --light-sage-light: hsl(169, 25%, 78%);
+  --light-sage-lighter: hsl(169, 30%, 88%);
+  --light-sage-lightest: hsl(169, 35%, 96%);
+  --light-sage-dark: hsl(169, 20%, 55%);
+  --light-sage-darker: hsl(169, 20%, 42%);
+
+  /* #79968e (121,150,142) - Medium Sage */
+  --medium-sage: hsl(165, 19%, 53%);
+  --medium-sage-light: hsl(165, 19%, 68%);
+  --medium-sage-lighter: hsl(165, 19%, 82%);
+  --medium-sage-lightest: hsl(165, 19%, 94%);
+  --medium-sage-dark: hsl(165, 19%, 42%);
+  --medium-sage-darker: hsl(165, 19%, 32%);
+
+  /* #597168 (89,113,104) - Deep Sage */
+  --deep-sage: hsl(158, 12%, 40%);
+  --deep-sage-light: hsl(158, 12%, 58%);
+  --deep-sage-lighter: hsl(158, 12%, 75%);
+  --deep-sage-lightest: hsl(158, 12%, 90%);
+  --deep-sage-dark: hsl(158, 12%, 28%);
+  --deep-sage-darker: hsl(158, 12%, 18%);
+
+  /* #48574f (72,87,79) - Forest Green */
+  --forest-green: hsl(148, 9%, 31%);
+  --forest-green-light: hsl(148, 9%, 48%);
+  --forest-green-lighter: hsl(148, 9%, 68%);
+  --forest-green-lightest: hsl(148, 9%, 85%);
+  --forest-green-dark: hsl(148, 9%, 22%);
+  --forest-green-darker: hsl(148, 9%, 15%);
+
+  /* #373d35 (55,61,53) - Dark Pine */
+  --dark-pine: hsl(102, 7%, 22%);
+  --dark-pine-light: hsl(102, 7%, 38%);
+  --dark-pine-lighter: hsl(102, 7%, 58%);
+  --dark-pine-lightest: hsl(102, 7%, 78%);
+  --dark-pine-dark: hsl(102, 7%, 15%);
+  --dark-pine-darker: hsl(102, 7%, 10%);
+}
+
+/* Modern interactive elements and animations */
+/* Removed gentle pulse animation to prevent distracting movement */
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Sage green palette transitions */
+@keyframes gentleColorShift {
+  0% {
+    background: linear-gradient(135deg, var(--light-sage-lightest) 0%, var(--medium-sage-lightest) 100%);
+  }
+  33% {
+    background: linear-gradient(135deg, var(--medium-sage-lightest) 0%, var(--deep-sage-lightest) 100%);
+  }
+  66% {
+    background: linear-gradient(135deg, var(--deep-sage-lightest) 0%, var(--forest-green-lightest) 100%);
+  }
+  100% {
+    background: linear-gradient(135deg, var(--forest-green-lightest) 0%, var(--light-sage-lightest) 100%);
+  }
+}
+
+@keyframes subtleBorderGlow {
+  0% {
+    border-color: var(--light-sage-lighter);
+    box-shadow: 0 0 20px hsla(169, 30%, 88%, 0.3);
+  }
+  33% {
+    border-color: var(--medium-sage-lighter);
+    box-shadow: 0 0 20px hsla(165, 19%, 82%, 0.3);
+  }
+  66% {
+    border-color: var(--deep-sage-lighter);
+    box-shadow: 0 0 20px hsla(158, 12%, 75%, 0.3);
+  }
+  100% {
+    border-color: var(--light-sage-lighter);
+    box-shadow: 0 0 20px hsla(169, 30%, 88%, 0.3);
+  }
+}
+
+/* Removed shimmer animation to prevent distracting movement */
+
+/* Interactive card hover effects */
+.interactive-card {
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.interactive-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Gentle color transition utility classes using sage palette */
+.gentle-transition {
+  transition: background-color 2s ease-in-out, border-color 2s ease-in-out, color 2s ease-in-out;
+}
+
+.color-palette-light {
+  background: linear-gradient(135deg, var(--light-sage-lightest) 0%, var(--light-sage-lighter) 100%);
+  border-color: var(--light-sage-lighter);
+  transition: all 2s ease-in-out;
+}
+
+.color-palette-medium {
+  background: linear-gradient(135deg, var(--medium-sage-lightest) 0%, var(--medium-sage-lighter) 100%);
+  border-color: var(--medium-sage-lighter);
+  transition: all 2s ease-in-out;
+}
+
+.color-palette-deep {
+  background: linear-gradient(135deg, var(--deep-sage-lightest) 0%, var(--deep-sage-lighter) 100%);
+  border-color: var(--deep-sage-lighter);
+  transition: all 2s ease-in-out;
+}
+
+.color-palette-forest {
+  background: linear-gradient(135deg, var(--forest-green-lightest) 0%, var(--forest-green-lighter) 100%);
+  border-color: var(--forest-green-lighter);
+  transition: all 2s ease-in-out;
+}
+
+/* Gentle ambient background animation for main sections */
+.ambient-background {
+  animation: gentleColorShift 120s ease-in-out infinite;
+  transition: all 2s ease-in-out;
+}
+
+/* Subtle border glow for important elements */
+.gentle-glow {
+  animation: subtleBorderGlow 60s ease-in-out infinite;
+}
+
+/* Modern gradient backgrounds using sage palette */
+.gradient-hero {
+  background: linear-gradient(135deg, 
+    hsla(169, 30%, 88%, 0.1) 0%, 
+    hsla(165, 19%, 82%, 0.1) 50%, 
+    hsla(158, 12%, 75%, 0.1) 100%);
+}
+
+.gradient-section {
+  background: linear-gradient(to right, 
+    rgba(255, 255, 255, 0.9), 
+    var(--light-sage-lightest));
+}
+
+/* Enhanced button styles using sage palette */
+.btn-primary-enhanced {
+  background: linear-gradient(135deg, var(--medium-sage), var(--medium-sage-dark));
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease-in-out;
+  border: none;
+}
+
+.btn-primary-enhanced:hover {
+  background: linear-gradient(135deg, var(--medium-sage-dark), var(--medium-sage-darker));
+  transform: translateY(-1px);
+  box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Progress indicators */
+.progress-ring {
+  transform: rotate(-90deg);
+  transition: stroke-dasharray 0.3s ease-in-out;
+}
+
+/* Static skeleton for loading states */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 200px 100%;
+  /* Removed shimmer animation to prevent distracting movement */
+}
+
+/* Static floating elements - no animation */
+.floating {
+  /* Removed infinite animation to prevent distracting movement */
+}
+
+/* Slide in animations */
+.slide-in {
+  animation: slideInUp 0.6s ease-out forwards;
+}
+
+.fade-in-scale {
+  animation: fadeInScale 0.5s ease-out forwards;
+}
+
+/* Enhanced focus states using sage palette */
+.focus-enhanced:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px hsla(165, 19%, 53%, 0.3);
+  border-color: var(--medium-sage);
+}
+
+/* Sage palette utility classes */
+.gradient-soft-primary {
+  background: linear-gradient(135deg, var(--light-sage-lightest) 0%, var(--medium-sage-lightest) 100%);
+}
+
+.gradient-soft-secondary {
+  background: linear-gradient(135deg, var(--medium-sage-lightest) 0%, var(--deep-sage-lightest) 100%);
+}
+
+.gradient-soft-accent {
+  background: linear-gradient(135deg, var(--deep-sage-lightest) 0%, var(--forest-green-lightest) 100%);
+}
+
+.gradient-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, var(--light-sage-lightest) 100%);
+}
+
+.text-soft-primary {
+  color: var(--dark-pine-darker);
+}
+
+.text-soft-secondary {
+  color: var(--forest-green-dark);
+}
+
+.border-soft {
+  border-color: var(--medium-sage-lighter);
+}
+
+.bg-soft-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--medium-sage-lighter);
+}
+
+/* Global mobile constraints - enforce mobile-only display */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+#root {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Force mobile-first layout constraints */
+.container, .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl, .max-w-xl, .max-w-lg {
+  max-width: 100vw !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+/* Ensure body and root elements are properly constrained */
+html, body, #root {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+}
+
+/* Prevent any element from exceeding mobile viewport */
+.w-full, .w-screen {
+  max-width: 100vw !important;
+}
+
+/* Grid system mobile constraints */
+.grid-cols-2, .grid-cols-3, .grid-cols-4, .grid-cols-5, .grid-cols-6 {
+  gap: 0.5rem !important;
+}
+
+/* Flex layout mobile constraints */
+.flex {
+  flex-wrap: wrap;
+}
+
+.space-x-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-left: 0.5rem !important;
+}
+
+/* Card and component mobile constraints */
+.card, .bg-white, .bg-card {
+  max-width: 100vw !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Table responsiveness */
+.table-responsive {
+  overflow-x: auto;
+  width: 100%;
+}
+
+table {
+  min-width: 100%;
+  width: 100%;
+}
+
+/* Dialog and modal mobile constraints */
+.dialog-content, .modal-content {
+  max-width: calc(100vw - 2rem) !important;
+  margin: 1rem !important;
+}
+
+/* Navigation mobile constraints */
+.navbar, .navigation {
+  max-width: 100vw !important;
+  overflow-x: hidden;
+}
+
+/* Mobile-first Android optimizations */
+@media (max-width: 768px) {
+  /* Touch-friendly sizing */
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Improved button spacing for fingers */
+  .mobile-button-spacing {
+    margin: 8px 4px;
+    padding: 12px 16px;
+  }
+  
+  /* Better text sizing for mobile readability */
+  .mobile-text-base {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  /* Prevent zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  
+  /* Improved card spacing on mobile */
+  .mobile-card-spacing {
+    margin: 12px 0;
+    padding: 16px;
+  }
+  
+  /* Bottom navigation safe area */
+  .mobile-bottom-padding {
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+  }
+}
+
+/* Android-specific optimizations */
+@supports (-webkit-touch-callout: none) {
+  /* Remove iOS-specific styling on Android */
+  input, textarea, select {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* Smooth scrolling for better mobile experience */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure pages start at top */
+html, body {
+  scroll-behavior: auto;
+}
+
+body {
+  scroll-padding-top: 0;
+}
+
+/* Reset scroll position for page navigation */
+.page-container {
+  scroll-margin-top: 0;
+  padding-top: 0;
+}
+
+/* Better focus states for keyboard navigation */
+@media (hover: none) and (pointer: coarse) {
+  button:focus,
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Swipe gesture hints */
+.swipe-hint {
+  position: relative;
+}
+
+.swipe-hint::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  background: var(--muted-foreground);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+/* Mobile modal optimizations */
+@media (max-width: 768px) {
+  .mobile-modal {
+    max-height: 90vh;
+    border-radius: 16px 16px 0 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: translateY(0);
+  }
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(150, 25%, 65%);
+  --primary-foreground: hsl(0, 0%, 9%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-color: hsl(39, 11%, 97%);
+  }
+}
+
+@layer utilities {
+  .sage-50 { background-color: var(--sage-50); }
+  .sage-100 { background-color: var(--sage-100); }
+  .sage-200 { background-color: var(--sage-200); }
+  .sage-300 { background-color: var(--sage-300); }
+  .sage-400 { background-color: var(--sage-400); }
+  .sage-500 { background-color: var(--sage-500); }
+  .sage-600 { background-color: var(--sage-600); }
+  .sage-700 { background-color: var(--sage-700); }
+  .sage-800 { background-color: var(--sage-800); }
+  .sage-900 { background-color: var(--sage-900); }
+
+  .text-sage-50 { color: var(--sage-50); }
+  .text-sage-100 { color: var(--sage-100); }
+  .text-sage-200 { color: var(--sage-200); }
+  .text-sage-300 { color: var(--sage-300); }
+  .text-sage-400 { color: var(--sage-400); }
+  .text-sage-500 { color: var(--sage-500); }
+  .text-sage-600 { color: var(--sage-600); }
+  .text-sage-700 { color: var(--sage-700); }
+  .text-sage-800 { color: var(--sage-800); }
+  .text-sage-900 { color: var(--sage-900); }
+
+  .border-sage-100 { border-color: var(--sage-100); }
+  .border-sage-200 { border-color: var(--sage-200); }
+  .border-sage-300 { border-color: var(--sage-300); }
+  .border-sage-400 { border-color: var(--sage-400); }
+
+  .softblue-50 { background-color: var(--softblue-50); }
+  .softblue-100 { background-color: var(--softblue-100); }
+  .softblue-200 { background-color: var(--softblue-200); }
+  .softblue-300 { background-color: var(--softblue-300); }
+  .softblue-400 { background-color: var(--softblue-400); }
+  .softblue-500 { background-color: var(--softblue-500); }
+  .softblue-600 { background-color: var(--softblue-600); }
+  .softblue-700 { background-color: var(--softblue-700); }
+  .softblue-800 { background-color: var(--softblue-800); }
+  .softblue-900 { background-color: var(--softblue-900); }
+
+  .text-softblue-50 { color: var(--softblue-50); }
+  .text-softblue-100 { color: var(--softblue-100); }
+  .text-softblue-200 { color: var(--softblue-200); }
+  .text-softblue-300 { color: var(--softblue-300); }
+  .text-softblue-400 { color: var(--softblue-400); }
+  .text-softblue-500 { color: var(--softblue-500); }
+  .text-softblue-600 { color: var(--softblue-600); }
+  .text-softblue-700 { color: var(--softblue-700); }
+  .text-softblue-800 { color: var(--softblue-800); }
+  .text-softblue-900 { color: var(--softblue-900); }
+
+  .border-softblue-100 { border-color: var(--softblue-100); }
+  .border-softblue-200 { border-color: var(--softblue-200); }
+  .border-softblue-300 { border-color: var(--softblue-300); }
+  .border-softblue-400 { border-color: var(--softblue-400); }
+
+  .coral-50 { background-color: var(--coral-50); }
+  .coral-100 { background-color: var(--coral-100); }
+  .coral-200 { background-color: var(--coral-200); }
+  .coral-300 { background-color: var(--coral-300); }
+  .coral-400 { background-color: var(--coral-400); }
+  .coral-500 { background-color: var(--coral-500); }
+  .coral-600 { background-color: var(--coral-600); }
+  .coral-700 { background-color: var(--coral-700); }
+  .coral-800 { background-color: var(--coral-800); }
+  .coral-900 { background-color: var(--coral-900); }
+
+  .text-coral-50 { color: var(--coral-50); }
+  .text-coral-100 { color: var(--coral-100); }
+  .text-coral-200 { color: var(--coral-200); }
+  .text-coral-300 { color: var(--coral-300); }
+  .text-coral-400 { color: var(--coral-400); }
+  .text-coral-500 { color: var(--coral-500); }
+  .text-coral-600 { color: var(--coral-600); }
+  .text-coral-700 { color: var(--coral-700); }
+  .text-coral-800 { color: var(--coral-800); }
+  .text-coral-900 { color: var(--coral-900); }
+
+  .border-coral-100 { border-color: var(--coral-100); }
+  .border-coral-200 { border-color: var(--coral-200); }
+  .border-coral-300 { border-color: var(--coral-300); }
+  .border-coral-400 { border-color: var(--coral-400); }
+
+  /* Pastel green utilities */
+  .bg-pastel-green-50 { background-color: var(--pastel-green-50); }
+  .bg-pastel-green-100 { background-color: var(--pastel-green-100); }
+  .bg-pastel-green-200 { background-color: var(--pastel-green-200); }
+  .bg-pastel-green-300 { background-color: var(--pastel-green-300); }
+  .bg-pastel-green-400 { background-color: var(--pastel-green-400); }
+  .bg-pastel-green-500 { background-color: var(--pastel-green-500); }
+  .bg-pastel-green-600 { background-color: var(--pastel-green-600); }
+  .bg-pastel-green-700 { background-color: var(--pastel-green-700); }
+  .bg-pastel-green-800 { background-color: var(--pastel-green-800); }
+  .bg-pastel-green-900 { background-color: var(--pastel-green-900); }
+
+  .text-pastel-green-50 { color: var(--pastel-green-50); }
+  .text-pastel-green-100 { color: var(--pastel-green-100); }
+  .text-pastel-green-200 { color: var(--pastel-green-200); }
+  .text-pastel-green-300 { color: var(--pastel-green-300); }
+  .text-pastel-green-400 { color: var(--pastel-green-400); }
+  .text-pastel-green-500 { color: var(--pastel-green-500); }
+  .text-pastel-green-600 { color: var(--pastel-green-600); }
+  .text-pastel-green-700 { color: var(--pastel-green-700); }
+  .text-pastel-green-800 { color: var(--pastel-green-800); }
+  .text-pastel-green-900 { color: var(--pastel-green-900); }
+
+  .border-pastel-green-100 { border-color: var(--pastel-green-100); }
+  .border-pastel-green-200 { border-color: var(--pastel-green-200); }
+  .border-pastel-green-300 { border-color: var(--pastel-green-300); }
+  .border-pastel-green-400 { border-color: var(--pastel-green-400); }
+
+  /* Beige utilities */
+  .bg-beige-50 { background-color: var(--beige-50); }
+  .bg-beige-100 { background-color: var(--beige-100); }
+  .bg-beige-200 { background-color: var(--beige-200); }
+  .bg-beige-300 { background-color: var(--beige-300); }
+  .bg-beige-400 { background-color: var(--beige-400); }
+  .bg-beige-500 { background-color: var(--beige-500); }
+  .bg-beige-600 { background-color: var(--beige-600); }
+  .bg-beige-700 { background-color: var(--beige-700); }
+  .bg-beige-800 { background-color: var(--beige-800); }
+  .bg-beige-900 { background-color: var(--beige-900); }
+
+  .text-beige-50 { color: var(--beige-50); }
+  .text-beige-100 { color: var(--beige-100); }
+  .text-beige-200 { color: var(--beige-200); }
+  .text-beige-300 { color: var(--beige-300); }
+  .text-beige-400 { color: var(--beige-400); }
+  .text-beige-500 { color: var(--beige-500); }
+  .text-beige-600 { color: var(--beige-600); }
+  .text-beige-700 { color: var(--beige-700); }
+  .text-beige-800 { color: var(--beige-800); }
+  .text-beige-900 { color: var(--beige-900); }
+
+  .border-beige-100 { border-color: var(--beige-100); }
+  .border-beige-200 { border-color: var(--beige-200); }
+  .border-beige-300 { border-color: var(--beige-300); }
+  .border-beige-400 { border-color: var(--beige-400); }
+
+  .priority-high { @apply bg-red-100 text-red-800 border-red-200; }
+  .priority-medium { @apply bg-amber-100 text-amber-800 border-amber-200; }
+  .priority-low { @apply bg-blue-100 text-blue-800 border-blue-200; }
+  .status-completed { @apply bg-green-100 text-green-800; }
+  .status-started { @apply bg-amber-100 text-amber-800; }
+  .status-not-started { @apply bg-gray-100 text-gray-800; }
+}
+
+/* ===============================================
+   SOFT GRADIENT BACKGROUND SYSTEM
+   =============================================== */
+
+/* Primary Gradient Backgrounds */
+.gradient-soft-primary {
+  background: linear-gradient(135deg, 
+    hsl(var(--sage-50)) 0%, 
+    hsl(var(--softblue-50)) 25%,
+    hsl(var(--beige-50)) 50%,
+    hsl(var(--pastel-green-50)) 75%,
+    hsl(var(--sage-50)) 100%);
+}
+
+.gradient-soft-secondary {
+  background: linear-gradient(45deg,
+    hsl(var(--sage-100)) 0%,
+    hsl(var(--softblue-100)) 30%,
+    hsl(var(--coral-50)) 60%,
+    hsl(var(--beige-100)) 100%);
+}
+
+.gradient-soft-accent {
+  background: linear-gradient(225deg,
+    hsl(var(--pastel-green-50)) 0%,
+    hsl(var(--sage-50)) 40%,
+    hsl(var(--softblue-50)) 70%,
+    hsl(var(--beige-50)) 100%);
+}
+
+.gradient-soft-warm {
+  background: linear-gradient(180deg,
+    hsl(var(--coral-50)) 0%,
+    hsl(var(--beige-50)) 50%,
+    hsl(var(--sage-50)) 100%);
+}
+
+.gradient-soft-cool {
+  background: linear-gradient(90deg,
+    hsl(var(--softblue-50)) 0%,
+    hsl(var(--sage-50)) 50%,
+    hsl(var(--pastel-green-50)) 100%);
+}
+
+/* Responsive Design Visual Hints */
+.responsive-hint {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.responsive-hint::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, 
+    rgba(156, 170, 139, 0.1) 0%,
+    rgba(156, 170, 139, 0.2) 50%,
+    rgba(156, 170, 139, 0.1) 100%);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.responsive-hint:hover::before {
+  opacity: 1;
+}
+
+
+
+/* Adaptive Container with Soft Gradients */
+.adaptive-container {
+  background: linear-gradient(135deg, 
+    hsl(var(--sage-50)) 0%, 
+    hsl(var(--softblue-50)) 100%);
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.adaptive-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .adaptive-container {
+    background: linear-gradient(180deg, 
+      hsl(var(--sage-50)) 0%, 
+      hsl(var(--pastel-green-50)) 100%);
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .adaptive-container {
+    background: linear-gradient(45deg, 
+      hsl(var(--softblue-50)) 0%, 
+      hsl(var(--beige-50)) 100%);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .adaptive-container {
+    background: linear-gradient(225deg, 
+      hsl(var(--coral-50)) 0%, 
+      hsl(var(--sage-50)) 100%);
+    border-radius: 1.25rem;
+    padding: 2rem;
+  }
+}
+
+/* Responsive Grid with Gradient Hints */
+.responsive-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.responsive-grid::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(45deg, 
+    rgba(156, 170, 139, 0.05) 0%,
+    rgba(147, 197, 253, 0.05) 50%,
+    rgba(251, 146, 60, 0.05) 100%);
+  border-radius: 1rem;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.responsive-grid:hover::before {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Removed floating animations to prevent distracting movement */
+.floating-gradient {
+  background-size: 200% 200%;
+  /* Static gradient positioning - no animation */
+}
+
+/* Enhanced Soft Glow Effects */
+.soft-glow {
+  box-shadow: 
+    0 0 20px rgba(156, 170, 139, 0.15),
+    0 0 40px rgba(156, 170, 139, 0.1),
+    0 0 60px rgba(156, 170, 139, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.soft-glow:hover {
+  box-shadow: 
+    0 0 30px rgba(156, 170, 139, 0.2),
+    0 0 60px rgba(156, 170, 139, 0.15),
+    0 0 90px rgba(156, 170, 139, 0.1);
+}
+
+.soft-glow-blue {
+  box-shadow: 
+    0 0 20px rgba(147, 197, 253, 0.15),
+    0 0 40px rgba(147, 197, 253, 0.1),
+    0 0 60px rgba(147, 197, 253, 0.05);
+}
+
+.soft-glow-coral {
+  box-shadow: 
+    0 0 20px rgba(251, 146, 60, 0.15),
+    0 0 40px rgba(251, 146, 60, 0.1),
+    0 0 60px rgba(251, 146, 60, 0.05);
+}
+
+/* Gradient Card Effects */
+.gradient-card {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.9) 0%, 
+    rgba(255, 255, 255, 0.7) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    transparent 0%, 
+    rgba(156, 170, 139, 0.05) 50%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+
